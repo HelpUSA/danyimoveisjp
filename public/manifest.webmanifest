@@ -1,0 +1,21 @@
+{
+  "name": "Waleska Imóveis",
+  "short_name": "Waleska",
+  "description": "Portal de imóveis - Waleska Imóveis",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#083a35",
+  "icons": [
+    {
+      "src": "/images/waleska-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/waleska-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
