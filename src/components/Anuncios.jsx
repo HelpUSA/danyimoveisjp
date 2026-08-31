@@ -1,14 +1,13 @@
 import React, { useState } from "react";
-import { imoveisData } from "../content/dany.js";
 import { FaWhatsapp, FaBed, FaBath, FaCar, FaRulerCombined, FaTimes, FaMapMarkerAlt } from "react-icons/fa";
 
-const Anuncios = ({ t }) => {
+const Anuncios = ({ t, properties = [] }) => {
   const [filter, setFilter] = useState("TODOS");
   const [selectedProperty, setSelectedProperty] = useState(null);
 
-  const filteredProperties = imoveisData.filter((p) => {
-    if (filter === "FLAT") return p.categoria.includes("Flat");
-    if (filter === "BEACHFRONT") return p.categoria.includes("Pé na Areia") || p.destaque.includes("Mar");
+  const filteredProperties = properties.filter((p) => {
+    if (filter === "FLAT") return p.categoria?.includes("Flat") || p.categoria?.includes("Studio");
+    if (filter === "BEACHFRONT") return p.categoria?.includes("Pé na Areia") || p.destaque?.includes("Mar");
     return true;
   });
 
@@ -38,7 +37,7 @@ const Anuncios = ({ t }) => {
                 : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200"
             }`}
           >
-            {t.imoveis.filtroTodos} ({imoveisData.length})
+            {t.imoveis.filtroTodos} ({properties.length})
           </button>
           <button
             onClick={() => setFilter("FLAT")}
@@ -72,12 +71,12 @@ const Anuncios = ({ t }) => {
               {/* Image Container */}
               <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                 <img
-                  src={item.imagens[0]}
+                  src={item.imagens?.[0] || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"}
                   alt={item.titulo}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 left-3 bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow">
-                  {item.destaque}
+                  {item.destaque || "Destaque"}
                 </span>
                 <div className="absolute bottom-3 right-3 bg-slate-950/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-lg">
                   {item.categoria}
@@ -163,7 +162,7 @@ const Anuncios = ({ t }) => {
 
             {/* Image Gallery */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {selectedProperty.imagens.map((img, i) => (
+              {selectedProperty.imagens?.map((img, i) => (
                 <div key={i} className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
                   <img src={img} alt={`Foto ${i}`} className="w-full h-full object-cover" />
                 </div>

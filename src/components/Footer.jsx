@@ -1,7 +1,7 @@
 import React from "react";
-import { FaInstagram, FaWhatsapp, FaMapMarkerAlt, FaEnvelope } from "react-icons/fa";
+import { FaInstagram, FaWhatsapp, FaMapMarkerAlt, FaEnvelope, FaLock } from "react-icons/fa";
 
-const Footer = ({ t }) => {
+const Footer = ({ t, onOpenAdmin }) => {
   return (
     <footer className="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800">
       <div className="max-w-6xl mx-auto px-4 space-y-12">
@@ -9,8 +9,8 @@ const Footer = ({ t }) => {
           {/* Coluna 1: Marca & Perfil */}
           <div className="space-y-3 md:col-span-1">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-serif font-extrabold flex items-center justify-center text-xs">
-                DL
+              <div className="w-8 h-8 rounded-full overflow-hidden border border-amber-400 bg-slate-800 shrink-0">
+                <img src="/images/dany-lima.jpg" alt="Dany Lima" className="w-full h-full object-cover" />
               </div>
               <span className="font-serif font-extrabold text-white text-lg">Dany Lima</span>
             </div>
@@ -67,12 +67,21 @@ const Footer = ({ t }) => {
           </div>
         </div>
 
-        {/* Rodapé Bottom */}
+        {/* Rodapé Bottom com Botão de Login do Corretor */}
         <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} {t.footer.direitos}</p>
-          <p className="flex items-center gap-1">
-            Desenvolvido com excelência por <strong className="text-amber-400">HelpUS</strong>.
-          </p>
+          
+          <div className="flex items-center gap-4">
+            <button
+              onClick={onOpenAdmin}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-amber-400 border border-slate-700 transition text-[11px] font-bold"
+            >
+              <FaLock className="text-amber-400" /> Área do Corretor / Login
+            </button>
+            <p className="flex items-center gap-1">
+              Desenvolvido por <strong className="text-amber-400">HelpUS</strong>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

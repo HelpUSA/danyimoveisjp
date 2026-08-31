@@ -19,7 +19,7 @@ const Header = ({ lang, setLang, t }) => {
         <Link to="/" className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-full bg-slate-900 border-2 border-amber-500 overflow-hidden shadow group-hover:scale-105 transition-transform shrink-0">
             <img
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+              src="/images/dany-lima.jpg"
               alt="Dany Lima"
               className="w-full h-full object-cover"
             />

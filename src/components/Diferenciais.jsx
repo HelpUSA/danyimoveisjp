@@ -13,7 +13,7 @@ const Diferenciais = ({ t }) => {
             <div className="absolute -inset-1 bg-gradient-to-r from-amber-400 to-emerald-500 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
             <div className="relative rounded-3xl overflow-hidden border-2 border-amber-300 shadow-2xl aspect-[4/5] bg-slate-100">
               <img
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                src="/images/dany-lima.jpg"
                 alt="Dany Lima - Corretora de Imóveis"
                 className="w-full h-full object-cover"
               />

@@ -24,7 +24,7 @@ const Hero = ({ t }) => {
         {/* Dany Lima Photo */}
         <div className="relative mx-auto w-36 h-36 md:w-44 md:h-44 rounded-full border-4 border-amber-400/90 shadow-2xl overflow-hidden group">
           <img
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+            src="/images/dany-lima.jpg"
             alt="Dany Lima - Corretora de Imóveis"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
