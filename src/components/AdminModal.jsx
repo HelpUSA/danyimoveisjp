@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaTimes, FaPlus, FaTrash, FaEdit, FaLock, FaCheck, FaBuilding, FaUser, FaSignOutAlt } from "react-icons/fa";
+import { FaTimes, FaPlus, FaTrash, FaEdit, FaLock, FaCheck, FaBuilding, FaUser, FaSignOutAlt, FaFolderOpen, FaCloudUploadAlt } from "react-icons/fa";
 
 const AdminModal = ({ isOpen, onClose, properties, setProperties, user, setUser }) => {
   const [email, setEmail] = useState("");
@@ -48,7 +48,23 @@ const AdminModal = ({ isOpen, onClose, properties, setProperties, user, setUser 
     }
   };
 
-  const handleAddImage = () => {
+  // Direct File Picker Handler (Computador ou Celular)
+  const handleFileUpload = (e) => {
+    const files = Array.from(e.target.files);
+    if (!files || files.length === 0) return;
+
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target?.result) {
+          setImagens((prev) => [...prev, event.target.result]);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleAddUrlImage = () => {
     if (!imagemInput) return;
     setImagens([...imagens, imagemInput]);
     setImagemInput("");
@@ -130,7 +146,7 @@ const AdminModal = ({ isOpen, onClose, properties, setProperties, user, setUser 
               </div>
               <h4 className="font-serif font-extrabold text-slate-900 text-xl">Login do Corretor</h4>
               <p className="text-slate-500 text-xs">
-                Acesse o painel para incluir fotos, vídeos, descrições e alterar valores dos imóveis.
+                Acesse o painel para incluir fotos do celular/computador, vídeos e descrições dos imóveis.
               </p>
             </div>
 
@@ -216,7 +232,7 @@ const AdminModal = ({ isOpen, onClose, properties, setProperties, user, setUser 
 
             {/* Tab 1: Cadastrar Imóvel */}
             {activeTab === "NOVO" && (
-              <form onSubmit={handleCreateProperty} className="space-y-4">
+              <form onSubmit={handleCreateProperty} className="space-y-5">
                 <h4 className="font-serif font-bold text-slate-900 text-base uppercase tracking-wider text-amber-800">
                   1. Dados Principais do Imóvel
                 </h4>
@@ -326,39 +342,79 @@ const AdminModal = ({ isOpen, onClose, properties, setProperties, user, setUser 
                   </div>
                 </div>
 
-                {/* Photo URLs */}
-                <div className="space-y-2 pt-2">
-                  <label className="block text-xs font-bold text-slate-700 uppercase">Adicionar Fotos (URL)</label>
-                  <div className="flex gap-2">
-                    <input
-                      type="url"
-                      value={imagemInput}
-                      onChange={(e) => setImagemInput(e.target.value)}
-                      placeholder="https://images.unsplash.com/photo-..."
-                      className="flex-1 bg-slate-50 text-slate-900 text-sm rounded-xl p-3 border border-slate-200"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleAddImage}
-                      className="px-4 py-2 bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center gap-1"
-                    >
-                      <FaPlus /> Adicionar
-                    </button>
+                {/* Photo Upload Section: 2 OPTIONS (File Picker & URL) */}
+                <div className="space-y-3 pt-3 border-t border-slate-200">
+                  <h4 className="font-serif font-bold text-slate-900 text-base uppercase tracking-wider text-amber-800">
+                    2. Fotos do Imóvel
+                  </h4>
+
+                  {/* Option A: Direct File Selector (Computador / Celular) */}
+                  <div className="p-4 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300 text-center space-y-2">
+                    <FaCloudUploadAlt className="mx-auto text-3xl text-amber-700" />
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-900 uppercase">
+                        Opção 1: Escolher Fotos do Celular ou Computador
+                      </p>
+                      <p className="text-[11px] text-slate-600">
+                        Selecione arquivos JPG ou PNG diretos da sua galeria.
+                      </p>
+                    </div>
+
+                    <label className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl cursor-pointer shadow transition">
+                      <FaFolderOpen /> Escolher Fotos do Aparelho
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={handleFileUpload}
+                        className="hidden"
+                      />
+                    </label>
                   </div>
 
-                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-2">
-                    {imagens.map((img, i) => (
-                      <div key={i} className="relative aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 group">
-                        <img src={img} alt={`Foto ${i}`} className="w-full h-full object-cover" />
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveImage(i)}
-                          className="absolute top-1 right-1 p-1 bg-rose-600 text-white rounded-full text-xs opacity-0 group-hover:opacity-100 transition"
-                        >
-                          <FaTrash />
-                        </button>
-                      </div>
-                    ))}
+                  {/* Option B: Add URL link */}
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                      Opção 2: Ou cole o link de uma imagem da internet (URL)
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="url"
+                        value={imagemInput}
+                        onChange={(e) => setImagemInput(e.target.value)}
+                        placeholder="https://images.unsplash.com/photo-..."
+                        className="flex-1 bg-slate-50 text-slate-900 text-sm rounded-xl p-2.5 border border-slate-200"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleAddUrlImage}
+                        className="px-4 py-2 bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1 shrink-0"
+                      >
+                        <FaPlus /> Adicionar Link
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Thumbnails Gallery */}
+                  <div className="pt-2">
+                    <p className="text-xs font-bold text-slate-700 mb-2">
+                      Fotos Adicionadas ({imagens.length}):
+                    </p>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                      {imagens.map((img, i) => (
+                        <div key={i} className="relative aspect-[4/3] rounded-xl overflow-hidden border border-slate-300 shadow-sm group">
+                          <img src={img} alt={`Foto ${i}`} className="w-full h-full object-cover" />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveImage(i)}
+                            className="absolute top-1.5 right-1.5 p-1.5 bg-rose-600 text-white rounded-full text-xs shadow-md opacity-90 group-hover:opacity-100 transition"
+                            title="Remover foto"
+                          >
+                            <FaTrash />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -396,7 +452,7 @@ const AdminModal = ({ isOpen, onClose, properties, setProperties, user, setUser 
                     <div key={item.id} className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white hover:bg-slate-50 transition">
                       <div className="flex items-center gap-3">
                         <div className="w-16 h-12 rounded-lg overflow-hidden bg-slate-100 border shrink-0">
-                          <img src={item.imagens[0]} alt={item.titulo} className="w-full h-full object-cover" />
+                          <img src={item.imagens?.[0] || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"} alt={item.titulo} className="w-full h-full object-cover" />
                         </div>
                         <div>
                           <p className="font-serif font-bold text-slate-900 text-sm">{item.titulo}</p>
